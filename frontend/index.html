@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ShopNova — Everyday finds</title>
+<title>Lumora — Everyday finds</title>
 <style>
 :root{--bg:#f5f5f7;--ink:#1d1d1f;--muted:#6e6e73;--blue:#0071e3;--line:#d2d2d7}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -25,31 +25,21 @@ main{max-width:1080px;margin:auto;padding:0 20px 80px}h1,h2{font-family:-apple-s
 #toasts{position:fixed;bottom:20px;left:0;right:0;z-index:60;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}.toast{background:#1d1d1fee;color:#fff;border-radius:980px;padding:11px 18px;font-size:14px}.toast.bad{background:#d70015}
 @media(max-width:600px){.search{order:5;flex-basis:100%}.acct{margin-left:auto}.email{display:none}.hero{padding:40px 0 24px}.grid{grid-template-columns:1fr 1fr;gap:10px}.tile{height:125px;font-size:54px}.info{padding:13px}.row{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-/* marketplace theme */
-:root{--bg:#f1f3f6;--ink:#212121;--muted:#777;--blue:#2874f0;--line:#e0e0e0}
-body{font-family:Roboto,Arial,sans-serif;font-size:14px}
-header{background:var(--blue);color:#fff;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}.bar{max-width:1280px;padding:12px 16px;gap:20px}.brand{font-style:italic;font-weight:700;font-size:22px}
-.search input{background:#fff;border-radius:2px;padding:10px 16px}.nav button.active{color:#fff;font-weight:700}.email{color:#fff}
-.btn{border-radius:2px;font-weight:600}header .btn{background:#fff;color:var(--blue)}.badge{background:#ff6161;color:#fff}.drawer header{background:#fff;color:var(--ink)}
-main{max-width:1280px;padding:10px 10px 60px}#view-shop{display:flex;flex-direction:column;gap:10px}
-.chips{order:-1;background:#fff;padding:14px 10px 10px;box-shadow:0 1px 3px #0001}.chip i{width:60px;height:60px;background:#eaf2ff}.chip.active i{box-shadow:0 0 0 2px var(--blue)}
-.hero{text-align:left;padding:34px 40px;color:#fff;background:linear-gradient(100deg,#1553b7,#2874f0 60%,#5b9bff)}.hero h1{font:700 clamp(26px,4vw,40px)/1.2 Roboto,Arial,sans-serif}.hero p{color:#ffe11b;font-size:17px;margin-top:8px}
-.grid{gap:8px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.card{border-radius:2px}.card:hover{transform:none;box-shadow:0 3px 16px #0002}.tile{background:#fff}
-.info{text-align:left;padding:14px}.name{font-size:15px;font-weight:500}.price{font-size:18px;font-weight:700}.row{margin-top:10px}.row .btn{background:#ff9f00;text-transform:uppercase;padding:10px 14px}
-.foot .btn{background:#fb641b}.order,.box{border-radius:2px}
-@media(max-width:600px){.bar{gap:10px}.hero{padding:24px 18px}.grid{grid-template-columns:1fr 1fr}.row .btn{width:100%}}
+.tile{background:#eef5ff}.t-fashion,.t-beauty{background:#fff0f4}.t-sports,.t-grocery,.t-health{background:#eefaf1}.t-home,.t-books,.t-toys,.t-pets{background:#fff7e8}
+body.locked{background:linear-gradient(160deg,#fff,#eaf3ff 55%,#f6efff) fixed;min-height:100vh}body.locked header,body.locked main,body.locked .modal .overlay{display:none}
+body.locked .box{box-shadow:0 20px 60px #0000001a}body.locked .box::before{content:"Lumora";font-size:34px;font-weight:600;letter-spacing:-.02em}
 </style>
 </head>
-<body>
+<body class="locked">
 
 <header>
   <div class="bar">
-    <div class="brand" onclick="show('shop')">ShopNova</div>
+    <div class="brand" onclick="show('shop')">Lumora</div>
     <div class="nav">
       <button id="nav-shop" class="active" onclick="show('shop')">Shop</button>
       <button id="nav-orders" class="hidden" onclick="show('orders')">My orders</button>
     </div>
-    <div class="search"><input id="q" placeholder="Search for products and more" onkeydown="if(event.key==='Enter')loadProducts()"></div>
+    <div class="search"><input id="q" placeholder="Search products" onkeydown="if(event.key==='Enter')loadProducts()"></div>
     <div class="spacer"></div>
     <div class="acct">
       <span id="email" class="email hidden"></span>
@@ -62,7 +52,7 @@ main{max-width:1280px;padding:10px 10px 60px}#view-shop{display:flex;flex-direct
 
 <main>
   <section id="view-shop">
-    <div class="hero"><h1>Big choice, one cart</h1><p>Shop fashion, sports, electronics and more</p></div>
+    <div class="hero"><h1>Everything you love.<br>All in one store.</h1><p>Fashion, sports, tech and more.</p></div>
     <div class="chips" id="chips"></div>
     <div class="grid" id="products"></div>
   </section>
@@ -88,7 +78,7 @@ main{max-width:1280px;padding:10px 10px 60px}#view-shop{display:flex;flex-direct
   <div class="overlay" onclick="closeAuth()"></div>
   <div class="box">
     <h3 id="authTitle">Log in</h3>
-    <div class="sub" id="authSub">Welcome back to ShopNova.</div>
+    <div class="sub" id="authSub">Welcome back to Lumora.</div>
     <input id="aEmail" type="email" placeholder="Email" autocomplete="email">
     <input id="aPw" type="password" placeholder="Password" autocomplete="current-password">
     <input id="aCode" class="hidden" placeholder="6-digit code from your email" inputmode="numeric">
@@ -164,6 +154,8 @@ function show(v) {
 }
 
 function renderAccount() {
+  document.body.classList.toggle("locked", !user);
+  if (!user) openAuth("login");
   $("email").textContent = user || ""; $("email").classList.toggle("hidden", !user);
   $("loginBtn").classList.toggle("hidden", !!user);
   $("logoutBtn").classList.toggle("hidden", !user);
@@ -279,7 +271,7 @@ function switchAuth() { setAuthMode(authMode === "login" ? "signup" : "login"); 
 function setAuthMode(m) {
   authMode = m; $("authErr").textContent = "";
   const cfg = {
-    login:   ["Log in", "Welcome back to ShopNova.", "Log in", "Create an account"],
+    login:   ["Log in", "Welcome back to Lumora.", "Log in", "Create an account"],
     signup:  ["Create account", "Use an email you can open - we send your order confirmations there.", "Sign up", "I already have an account"],
     confirm: ["Verify your email", "Enter the 6-digit code we emailed you.", "Verify", "Back to log in"]
   }[m];
